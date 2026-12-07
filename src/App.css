@@ -1,0 +1,401 @@
+
+/* Genel ayarlar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #263247;
+}
+
+/* Dashboard düzeni */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sol menü */
+.sidebar {
+  width: 250px;
+  background-color: #172b4d;
+  color: white;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-size: 22px;
+  margin-bottom: 45px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #2d4770;
+  color: white;
+}
+
+/* Ana içerik */
+.main-content {
+  flex: 1;
+  padding: 35px;
+}
+
+/* Üst başlık */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #7b8798;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+}
+
+.avatar {
+  background-color: #dce8ff;
+  color: #315ca8;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* İstatistik kartları */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 23px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.stat-card .number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #315ca8;
+  margin-bottom: 10px;
+}
+
+.stat-card span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Başvurular bölümü */
+.applications {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.applications h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.application-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.application-item h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.application-item p {
+  font-size: 13px;
+  color: #8793a5;
+}
+
+/* Başvuru durumları */
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.pending {
+  background-color: #fff4d6;
+  color: #a87900;
+}
+
+.interview {
+  background-color: #e5edff;
+  color: #315ca8;
+}
+
+.accepted {
+  background-color: #dcfce7;
+  color: #168044;
+}
+
+/* Küçük ekranlar */
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .application-item {
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+.sidebar nav button {
+  color: #cbd5e1;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background-color: #2d4770;
+  color: white;
+}
+
+.application-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+  margin: 20px 0 35px;
+}
+
+.application-form label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.application-form input,
+.application-form select {
+  padding: 12px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.add-button {
+  background-color: #315ca8;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.add-button:hover {
+  background-color: #24477f;
+}
+
+.list-title {
+  margin: 25px 0 15px;
+}
+
+.application-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.delete-button {
+  background-color: #fee2e2;
+  color: #b42318;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  background-color: white;
+  color: #315ca8;
+  font-size: 13px;
+  cursor: pointer;
+}
+.edit-button {
+  background-color: #e5edff;
+  color: #315ca8;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background-color: #e2e8f0;
+  color: #334155;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.filter-area {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.filter-area input,
+.filter-area select {
+  padding: 12px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+}
+
+.filter-area input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-area select {
+  min-width: 180px;
+}
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.Başvuruldu {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.status.Değerlendiriliyor {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status.Mülakat {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.status.Olumlu {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status.Olumsuz {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+.status-select.Başvuruldu {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.status-select.Değerlendiriliyor {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-select.Mülakat {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.status-select.Olumlu {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status-select.Olumsuz {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+.edit-button:hover {
+  background-color: #d3e0ff;
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #fecaca;
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
